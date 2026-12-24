@@ -38,9 +38,6 @@ Desenvolvedor FullStack em Franca/SP. Construo software sob medida na **[KORVE](
 ![Vitor's GitHub stats](https://github-readme-stats.vercel.app/api?username=vitorSiquera&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true)
 ![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=vitorSiquera&layout=compact&theme=tokyonight&hide_border=true)
 
-![Repos por linguagem](https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=vitorSiquera&theme=tokyonight)
-![Commits por linguagem](https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=vitorSiquera&theme=tokyonight)
-![Horários produtivos](https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=vitorSiquera&theme=tokyonight&utcOffset=-3)
 
 ### Contribuições
 
