@@ -38,6 +38,6 @@ FullStack developer based in Franca, Brazil. I build custom software at **[KORVE
 
 ### Contributions
 
-![ufo animation](https://raw.githubusercontent.com/vitorSiquera/vitorSiquera/output/ufo.svg)
+![ufo animation](https://raw.githubusercontent.com/vitorSiquera/vitorSiquera/output/ufo2.svg)
 
 ![GitHub Streak](https://streak-stats.demolab.com?user=vitorSiquera&theme=tokyonight&hide_border=true)
