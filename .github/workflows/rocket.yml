@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p dist
           python3 assets/rocket.py
-          mv rocket.svg dist/ufo.svg
+          mv rocket.svg dist/ufo2.svg
       - name: Push rocket animation to the output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
