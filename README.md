@@ -38,6 +38,6 @@ Desenvolvedor FullStack em Franca/SP. Construo software sob medida na **[KORVE](
 
 ### Contribuições
 
-![snake animation](https://raw.githubusercontent.com/vitorSiquera/vitorSiquera/output/github-contribution-grid-snake-dark.svg)
+![rocket animation](https://raw.githubusercontent.com/vitorSiquera/vitorSiquera/output/rocket.svg)
 
 ![GitHub Streak](https://streak-stats.demolab.com?user=vitorSiquera&theme=tokyonight&hide_border=true)
