@@ -12,8 +12,10 @@ STEP = CELL + GAP
 WEEKS, DAYS = 53, 7
 PAD_X, PAD_TOP, PAD_BOT = 18, 44, 18
 W = PAD_X * 2 + WEEKS * STEP - GAP
+X1 = W + 40
 H = PAD_TOP + DAYS * STEP - GAP + PAD_BOT
 DUR = 14  # segundos por volta
+X0 = -40
 
 
 def fetch_levels():
@@ -33,7 +35,6 @@ def main():
     total = sum(1 for v in levels.values() if v > 0)
     rects, bursts = [], []
     for w in range(WEEKS):
-        t = w / WEEKS  # fração da volta quando a nave passa nesta coluna
         for d in range(DAYS):
             day = start + timedelta(weeks=w, days=d)
             if day > today:
@@ -41,7 +42,8 @@ def main():
             lvl = levels.get(day, 0)
             x, y = PAD_X + w * STEP, PAD_TOP + d * STEP
             cx, cy = x + CELL / 2, y + CELL / 2
-            if lvl >= 2:
+            t = (cx - X0) / (X1 - X0)  # instante exato em que a nave está sobre a célula
+            if lvl >= 1:
                 # dia movimentado: a nave come — encolhe e some, depois renasce
                 rects.append(
                     f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.5" fill="{COLORS[lvl]}">'
@@ -51,7 +53,9 @@ def main():
                     f'keyTimes="0;{max(t-0.012,0):.3f};{t:.3f};{min(t+0.10,0.99):.3f};1" dur="{DUR}s" repeatCount="indefinite"/>'
                     f'<animate attributeName="x" values="{x};{x};{cx};{cx};{x}" '
                     f'keyTimes="0;{max(t-0.012,0):.3f};{t:.3f};{min(t+0.10,0.99):.3f};1" dur="{DUR}s" repeatCount="indefinite"/>'
-                    f'<animate attributeName="y" values="{y};{y};{cy};{cy};{y}" '
+                    f'<animate attributeName="y" values="{y};{y};{cy-16};{cy-16};{y}" '
+                    f'keyTimes="0;{max(t-0.012,0):.3f};{t:.3f};{min(t+0.10,0.99):.3f};1" dur="{DUR}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="opacity" values="1;1;0;0;1" '
                     f'keyTimes="0;{max(t-0.012,0):.3f};{t:.3f};{min(t+0.10,0.99):.3f};1" dur="{DUR}s" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
@@ -68,21 +72,26 @@ def main():
                     f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.5" fill="{COLORS[lvl]}"/>'
                 )
     gy = PAD_TOP + (DAYS * STEP) / 2
-    path = (
-        f"M -40 {gy + 22} "
-        f"C {W*0.16} {gy - 52}, {W*0.30} {gy + 40}, {W*0.47} {gy - 38} "
-        f"S {W*0.78} {gy + 34}, {W*0.90} {gy - 28} "
-        f"S {W + 50} {gy - 6}, {W + 60} {gy - 6}"
-    )
-    # rastro de partículas atrás da nave (mesmo caminho, atrasadas)
+    # movimento: x linear (sincroniza com as células), y em onda suave
+    ys = [gy + 20, gy - 34, gy + 26, gy - 30, gy + 22, gy - 18, gy + 6]
+    y_vals = ";".join(f"{v:.0f}" for v in ys)
+    y_keys = ";".join(f"{i/(len(ys)-1):.3f}" for i in range(len(ys)))
+    def motion(lag=0.0):
+        begin = f' begin="-{lag:.2f}s"' if lag else ''
+        return (f'<animateTransform attributeName="transform" type="translate" '
+                f'values="{X0} 0;{X1} 0" keyTimes="0;1" dur="{DUR}s"{begin} repeatCount="indefinite"/>')
+    def bob(lag=0.0):
+        begin = f' begin="-{lag:.2f}s"' if lag else ''
+        return (f'<animateTransform attributeName="transform" type="translate" additive="sum" '
+                f'values="0 {ys[0]:.0f};' + ";".join(f"0 {v:.0f}" for v in ys[1:]) +
+                f'" keyTimes="{y_keys}" dur="{DUR}s"{begin} repeatCount="indefinite"/>')
     trail = "".join(
-        f'<circle r="{r}" fill="#7aa2f7" opacity="{op}">'
-        f'<animateMotion dur="{DUR}s" begin="-{DUR - lag:.2f}s" repeatCount="indefinite" path="{path}"/>'
-        f'</circle>'
+        f'<g>{motion(lag)}{bob(lag)}<circle r="{r}" fill="#7aa2f7" opacity="{op}"/></g>'
         for r, op, lag in [(3.2, 0.55, 0.16), (2.6, 0.42, 0.32), (2.0, 0.30, 0.48), (1.5, 0.20, 0.64)]
     )
     ship = f'''
 <g filter="url(#glow)">
+  {motion()}{bob()}
   <g transform="scale(0.62)">
     <path d="M -13 7 L 13 7 L 22 38 L -22 38 Z" fill="#bb9af7" opacity="0.14">
       <animate attributeName="opacity" values="0.14;0.26;0.14" dur="1.8s" repeatCount="indefinite"/>
@@ -99,7 +108,6 @@ def main():
     <circle cx="0" cy="6.8" r="1.7" fill="#bb9af7"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.1s" repeatCount="indefinite"/></circle>
     <circle cx="16" cy="4.6" r="1.7" fill="#7aa2f7"><animate attributeName="opacity" values="1;0.3;1" dur="1.1s" begin="0.55s" repeatCount="indefinite"/></circle>
   </g>
-  <animateMotion dur="{DUR}s" repeatCount="indefinite" path="{path}"/>
 </g>'''
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs>

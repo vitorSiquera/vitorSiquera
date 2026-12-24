@@ -1,6 +1,6 @@
 ## Hi, I'm Vitor 👋
 
-FullStack developer based in Franca, Brazil. I build custom software at **[KORVE](https://korve.company)** and work across desktop, web and mobile products — from systems for trucking companies and insurance brokers to apps published on the stores.
+FullStack developer. I build custom software at **[KORVE](https://korve.company)** and work across desktop, web and mobile products.
 
 <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=7AA2F7&center=true&vCenter=true&width=435&lines=Clean+Architecture+%2B+CQRS;APIs+that+scale;From+domain+to+deploy" alt="Typing SVG" />
 
@@ -38,6 +38,6 @@ FullStack developer based in Franca, Brazil. I build custom software at **[KORVE
 
 ### Contributions
 
-![ufo animation](https://raw.githubusercontent.com/vitorSiquera/vitorSiquera/output/ufo2.svg)
+![ufo animation](https://raw.githubusercontent.com/vitorSiquera/vitorSiquera/output/ufo3.svg)
 
 ![GitHub Streak](https://streak-stats.demolab.com?user=vitorSiquera&theme=tokyonight&hide_border=true)
