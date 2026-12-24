@@ -6,11 +6,11 @@ from datetime import date, timedelta
 
 USER = "vitorSiquera"
 URL = f"https://github.com/users/{USER}/contributions"
-COLORS = ["#131a2e", "#1e3a5f", "#2563a8", "#38bdf8", "#7dd3fc"]
+COLORS = ["#24283b", "#3b4261", "#565f89", "#7aa2f7", "#bb9af7"]
 CELL, GAP = 11, 3
 STEP = CELL + GAP
 WEEKS, DAYS = 53, 7
-PAD_X, PAD_TOP, PAD_BOT = 18, 58, 20
+PAD_X, PAD_TOP, PAD_BOT = 18, 44, 18
 W = PAD_X * 2 + WEEKS * STEP - GAP
 H = PAD_TOP + DAYS * STEP - GAP + PAD_BOT
 DUR = 14  # segundos por volta
@@ -56,7 +56,7 @@ def main():
                     f'</rect>'
                 )
                 bursts.append(
-                    f'<circle cx="{cx}" cy="{cy}" r="2" fill="#fb923c" opacity="0">'
+                    f'<circle cx="{cx}" cy="{cy}" r="2" fill="#bb9af7" opacity="0">'
                     f'<animate attributeName="opacity" values="0;0;0.95;0" '
                     f'keyTimes="0;{max(t-0.004,0):.3f};{t:.3f};{min(t+0.05,1):.3f}" dur="{DUR}s" repeatCount="indefinite"/>'
                     f'<animate attributeName="r" values="2;2;9;12" '
@@ -76,33 +76,30 @@ def main():
     )
     # rastro de partículas atrás da nave (mesmo caminho, atrasadas)
     trail = "".join(
-        f'<circle r="{r}" fill="#38bdf8" opacity="{op}">'
+        f'<circle r="{r}" fill="#7aa2f7" opacity="{op}">'
         f'<animateMotion dur="{DUR}s" begin="-{DUR - lag:.2f}s" repeatCount="indefinite" path="{path}"/>'
         f'</circle>'
         for r, op, lag in [(3.2, 0.55, 0.16), (2.6, 0.42, 0.32), (2.0, 0.30, 0.48), (1.5, 0.20, 0.64)]
     )
     ship = f'''
 <g filter="url(#glow)">
-  <path d="M -14 8 L 14 8 L 26 44 L -26 44 Z" fill="#fb923c" opacity="0.16">
-    <animate attributeName="opacity" values="0.16;0.30;0.16" dur="1.6s" repeatCount="indefinite"/>
-  </path>
-  <ellipse cx="0" cy="44" rx="26" ry="5" fill="#fb923c" opacity="0.22">
-    <animate attributeName="opacity" values="0.22;0.42;0.22" dur="1.6s" repeatCount="indefinite"/>
-  </ellipse>
-  <path d="M -17 2 A 17 15 0 0 1 17 2 Z" fill="#bae6fd" opacity="0.85"/>
-  <circle cx="0" cy="-6" r="6.5" fill="#4ade80"/>
-  <ellipse cx="-2.6" cy="-7" rx="1.9" ry="2.7" fill="#052e16" transform="rotate(-18 -2.6 -7)"/>
-  <ellipse cx="2.6" cy="-7" rx="1.9" ry="2.7" fill="#052e16" transform="rotate(18 2.6 -7)"/>
-  <path d="M -1.6 -1.4 Q 0 -0.4 1.6 -1.4" stroke="#052e16" stroke-width="0.9" fill="none" stroke-linecap="round"/>
-  <ellipse cx="0" cy="4" rx="30" ry="8.5" fill="#cbd5e1"/>
-  <ellipse cx="0" cy="2.4" rx="30" ry="8" fill="#e2e8f0"/>
-  <ellipse cx="0" cy="6.5" rx="21" ry="5" fill="#64748b"/>
-  <circle cx="-19" cy="5" r="2.1" fill="#fb923c"><animate attributeName="opacity" values="1;0.25;1" dur="0.9s" repeatCount="indefinite"/></circle>
-  <circle cx="-7" cy="7.6" r="2.1" fill="#38bdf8"><animate attributeName="opacity" values="0.25;1;0.25" dur="0.9s" repeatCount="indefinite"/></circle>
-  <circle cx="7" cy="7.6" r="2.1" fill="#fb923c"><animate attributeName="opacity" values="1;0.25;1" dur="0.9s" begin="0.45s" repeatCount="indefinite"/></circle>
-  <circle cx="19" cy="5" r="2.1" fill="#38bdf8"><animate attributeName="opacity" values="0.25;1;0.25" dur="0.9s" begin="0.45s" repeatCount="indefinite"/></circle>
+  <g transform="scale(0.62)">
+    <path d="M -13 7 L 13 7 L 22 38 L -22 38 Z" fill="#bb9af7" opacity="0.14">
+      <animate attributeName="opacity" values="0.14;0.26;0.14" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <ellipse cx="0" cy="38" rx="22" ry="4" fill="#bb9af7" opacity="0.18">
+      <animate attributeName="opacity" values="0.18;0.34;0.18" dur="1.8s" repeatCount="indefinite"/>
+    </ellipse>
+    <path d="M -15 2 A 15 13 0 0 1 15 2 Z" fill="#a9b1d6" opacity="0.55"/>
+    <ellipse cx="0" cy="-4" rx="4.6" ry="6" fill="#24283b" opacity="0.85"/>
+    <ellipse cx="0" cy="4" rx="27" ry="7.5" fill="#565f89"/>
+    <ellipse cx="0" cy="2.2" rx="27" ry="7" fill="#a9b1d6"/>
+    <ellipse cx="0" cy="6" rx="18" ry="4.2" fill="#3b4261"/>
+    <circle cx="-16" cy="4.6" r="1.7" fill="#7aa2f7"><animate attributeName="opacity" values="1;0.3;1" dur="1.1s" repeatCount="indefinite"/></circle>
+    <circle cx="0" cy="6.8" r="1.7" fill="#bb9af7"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.1s" repeatCount="indefinite"/></circle>
+    <circle cx="16" cy="4.6" r="1.7" fill="#7aa2f7"><animate attributeName="opacity" values="1;0.3;1" dur="1.1s" begin="0.55s" repeatCount="indefinite"/></circle>
+  </g>
   <animateMotion dur="{DUR}s" repeatCount="indefinite" path="{path}"/>
-  <animateTransform attributeName="transform" type="rotate" values="-4;4;-4" dur="3.2s" repeatCount="indefinite" additive="sum"/>
 </g>'''
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs>
@@ -111,12 +108,11 @@ def main():
     <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#070b1a"/><stop offset="0.6" stop-color="#0b1226"/><stop offset="1" stop-color="#1a1033"/>
+    <stop offset="0" stop-color="#1a1b26"/><stop offset="1" stop-color="#1f2335"/>
   </linearGradient>
 </defs>
-<rect width="{W}" height="{H}" rx="12" fill="url(#bg)" stroke="#1e3a5f"/>
-<text x="{PAD_X}" y="27" font-family="Segoe UI, Ubuntu, sans-serif" font-size="14.5" font-weight="700" fill="#7dd3fc">CONTRIBUTION ACTIVITY</text>
-<text x="{PAD_X}" y="45" font-family="Segoe UI, Ubuntu, sans-serif" font-size="10.5" fill="#8b9dc3">o disco voador voa pelo meu gráfico real e abduz cada dia movimentado · {total} dias ativos no ano</text>
+<rect width="{W}" height="{H}" rx="12" fill="url(#bg)" stroke="#292e42"/>
+<text x="{PAD_X}" y="27" font-family="Segoe UI, Ubuntu, sans-serif" font-size="14.5" font-weight="700" fill="#c0caf5">CONTRIBUTION ACTIVITY</text>
 {''.join(rects)}
 {''.join(bursts)}
 {trail}
