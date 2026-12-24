@@ -1,0 +1,34 @@
+name: Generate Rocket Animation
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/rocket.py"
+      - ".github/workflows/rocket.yml"
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate rocket.svg
+        run: |
+          mkdir -p dist
+          python3 assets/rocket.py
+          mv rocket.svg dist/rocket.svg
+      - name: Push rocket animation to the output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
