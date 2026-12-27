@@ -10,8 +10,9 @@ COLORS = ["#24283b", "#3b4261", "#565f89", "#7aa2f7", "#bb9af7"]
 CELL, GAP = 11, 3
 STEP = CELL + GAP
 WEEKS, DAYS = 53, 7
-PAD_X, PAD_TOP, PAD_BOT = 18, 44, 18
-W = PAD_X * 2 + WEEKS * STEP - GAP
+PAD_X, PAD_TOP, PAD_BOT = 46, 66, 18
+PAD_RIGHT = 18
+W = PAD_X + PAD_RIGHT + WEEKS * STEP - GAP
 X1 = W + 40
 H = PAD_TOP + DAYS * STEP - GAP + PAD_BOT
 DUR = 14  # segundos por volta
@@ -71,6 +72,27 @@ def main():
                 rects.append(
                     f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.5" fill="{COLORS[lvl]}"/>'
                 )
+    # rótulos de meses (topo) e dias da semana (esquerda), como no gráfico nativo
+    MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    labels = []
+    seen_months = set()
+    for w in range(WEEKS):
+        week_start = start + timedelta(weeks=w)
+        for d in range(DAYS):
+            day = week_start + timedelta(days=d)
+            if day.day <= 7 and (day.year, day.month) not in seen_months:
+                seen_months.add((day.year, day.month))
+                labels.append(
+                    f'<text x="{PAD_X + w * STEP}" y="{PAD_TOP - 8}" '
+                    f'font-family="Segoe UI, Ubuntu, sans-serif" font-size="10" '
+                    f'fill="#7aa2f7">{MONTHS[day.month - 1]}</text>')
+                break
+    for d, name in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
+        labels.append(
+            f'<text x="{PAD_X - 8}" y="{PAD_TOP + d * STEP + CELL - 2}" '
+            f'text-anchor="end" font-family="Segoe UI, Ubuntu, sans-serif" '
+            f'font-size="10" fill="#7aa2f7">{name}</text>')
     gy = PAD_TOP + (DAYS * STEP) / 2
     # movimento: x linear (sincroniza com as células), y em onda suave
     ys = [gy + 20, gy - 34, gy + 26, gy - 30, gy + 22, gy - 18, gy + 6]
@@ -120,7 +142,8 @@ def main():
   </linearGradient>
 </defs>
 <rect width="{W}" height="{H}" rx="12" fill="url(#bg)" stroke="#292e42"/>
-<text x="{PAD_X}" y="27" font-family="Segoe UI, Ubuntu, sans-serif" font-size="14.5" font-weight="700" fill="#c0caf5">CONTRIBUTION ACTIVITY</text>
+<text x="18" y="27" font-family="Segoe UI, Ubuntu, sans-serif" font-size="14.5" font-weight="700" fill="#c0caf5">CONTRIBUTION ACTIVITY</text>
+{''.join(labels)}
 {''.join(rects)}
 {''.join(bursts)}
 {trail}
