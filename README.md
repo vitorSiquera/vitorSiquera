@@ -38,6 +38,6 @@ FullStack developer. I build custom software at **[KORVE](https://korve.company)
 
 ### Contributions
 
-![ufo animation](https://raw.githubusercontent.com/vitorSiquera/vitorSiquera/output/ufo3.svg)
+![ufo animation](https://raw.githubusercontent.com/vitorSiquera/vitorSiquera/output/ufo4.svg)
 
 ![GitHub Streak](https://streak-stats.demolab.com?user=vitorSiquera&theme=tokyonight&hide_border=true)
